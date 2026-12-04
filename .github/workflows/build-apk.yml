@@ -36,13 +36,15 @@ jobs:
         working-directory: khdmatk_android
         run: |
           if [ ! -f ./gradlew ]; then
-            curl -sSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o gradle-8.9-bin.zip
-            unzip -q gradle-8.9-bin.zip -d /tmp/gradle
-            /tmp/gradle/gradle-8.9/bin/gradle wrapper --gradle-version 8.9
-            rm -rf gradle-8.9-bin.zip /tmp/gradle
+            curl -sSL https://services.gradle.org/distributions/gradle-8.9-all.zip -o gradle-8.9-all.zip
+            unzip -q gradle-8.9-all.zip -d /tmp/gradle
+            /tmp/gradle/gradle-8.9/bin/gradle wrapper --gradle-version 8.9 --distribution-type all
+            /tmp/gradle/gradle-8.9/bin/gradle --stop
+            rm -rf gradle-8.9-all.zip
           fi
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          rm -rf /tmp/gradle
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
